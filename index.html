@@ -3,40 +3,46 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Saraswati Donur — Portfolio</title>
+<title>Saraswati Donur | Portfolio</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:'Segoe UI',Arial,sans-serif;background:#f4f1fa;color:#251f33;min-height:100vh;display:flex;flex-direction:column}
-a{text-decoration:none;color:inherit}
-header,footer{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:24px 8%}
-.logo{font-size:24px;font-weight:800}
-main{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px}
-.hello{letter-spacing:3px;text-transform:uppercase;color:#7450b8;font-size:14px}
-img{width:210px;height:210px;object-fit:cover;border-radius:50%;border:8px solid #fff;box-shadow:0 12px 30px #7450b840;margin:22px 0}
-h1{font-size:clamp(32px,6vw,56px)}
-p.text{margin:12px 0 28px;color:#625a73}
-.buttons{display:flex;flex-wrap:wrap;gap:14px;justify-content:center}
-.btn{padding:13px 26px;border-radius:30px;border:2px solid #7450b8;font-weight:600}
-.main{background:#7450b8;color:#fff}
-footer{font-size:13px;color:#625a73}
+body{font-family:'Segoe UI',Arial,sans-serif;min-height:100vh;display:flex;flex-direction:column;background:linear-gradient(135deg,#dcd8fb,#f7f4fb 45%,#d9eef4);color:#232433}
+a{text-decoration:none;color:#4b4fa8;font-weight:600}
+header{display:flex;justify-content:space-between;padding:18px 7%;background:#ffffffaa}
+main{flex:1;display:flex;align-items:center;justify-content:center;padding:32px 16px}
+.card{width:100%;max-width:560px;background:#fffdf8;border-radius:12px;overflow:hidden;text-align:center;padding:0 24px 36px;box-shadow:0 20px 50px #4b4fa826}
+.bar{height:6px;margin:0 -24px 40px;background:linear-gradient(90deg,#4f5bd5,#c4508a,#f08a3c)}
+.hello{font-size:12px;font-weight:700;letter-spacing:2px;color:#555}
+.hello:before{content:"● ";color:#3f9c8f}
+.ring{width:160px;height:160px;margin:22px auto;padding:5px;border-radius:50%;background:linear-gradient(135deg,#4f5bd5,#c4508a,#f08a3c)}
+.ring img{width:100%;height:100%;border-radius:50%;object-fit:cover;object-position:top;border:3px solid #fff}
+h1{font-size:44px;line-height:1.15}
+h1 span{display:block;color:#5e66b5}
+p{margin:18px 0 26px;color:#6b6d80}
+.btn{display:inline-flex;align-items:center;gap:30px;background:#6c6fd6;color:#fff;padding:8px 8px 8px 28px;border-radius:8px}
+.btn b{background:#f4b26b;color:#232433;border-radius:4px;padding:10px 15px}
+.dl{display:block;margin-top:22px;font-size:14px}
 </style>
 </head>
 <body>
-<header>
-  <a class="logo" href="index.html">SD.</a>
-  <a href="resume.html">Resume ↗</a>
-</header>
+<header><a href="index.html">SD.</a><a class="resume" href="view-resume.html">Resume ↗</a></header>
 <main>
-  <div class="hello">Hello, welcome</div>
-  <img src="profile.jpg" alt="Photo of Saraswati Donur"
-       onerror="this.onerror=function(){this.onerror=null;this.src='profile.png'};this.src='profile.jpeg'">
-  <h1>Saraswati Donur</h1>
-  <p class="text">Welcome to my profile. Click below to view my resume.</p>
-  <div class="buttons">
-    <a class="btn main" href="resume.html">Open my resume ↗</a>
-    <a class="btn" href="profile.jpg" download>Download profile photo ↓</a>
+  <div class="card">
+    <div class="bar"></div>
+    <div class="hello">HELLO, WELCOME</div>
+    <div class="ring"><img id="photo" alt="Photo of Saraswati Donur"></div>
+    <h1>Saraswati <span>Donur</span></h1>
+    <p>Welcome to my profile. Click below to view my resume.</p>
+    <a class="btn resume" href="view-resume.html">Open my resume <b>↗</b></a>
+    <a class="dl" id="download" href="profile.jpg" download>Download profile photo ↓</a>
   </div>
 </main>
-<footer><span>© Saraswati Donur</span><span>Thanks for stopping by ✳</span></footer>
+<script>
+var names=['profile.jpg','profile.jpeg','profile.png','profile.JPG','profile.PNG'],i=0;
+var img=document.getElementById('photo');
+img.onload=function(){document.getElementById('download').href=names[i]};
+img.onerror=function(){if(++i<names.length)img.src=names[i]};
+img.src=names[0];
+</script>
 </body>
 </html>
